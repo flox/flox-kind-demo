@@ -31,7 +31,7 @@ the in-cluster shim can authenticate the pull. If you are not logged in,
 ### Start the Demo Environment
 
 The provided Flox environment provides all the tools needed for the demo
-(colima, kind, just, k9s, kubectl).
+(colima, kind, just, k9s, kubectl, helm).
 To start the demo environment, run:
 
 ```bash
@@ -152,6 +152,68 @@ kubectl -n agent-sandbox delete sandbox -l app.kubernetes.io/managed-by=agent-sa
 
 To change the sandbox environment, edit `envs/claude-sandbox` and run
 `just push-sandbox-env`.
+
+## Run a GitHub Actions runner
+
+`just runner` adds a GitHub Actions runner to the cluster with
+[ARC](https://github.com/actions/actions-runner-controller) (Actions
+Runner Controller). The runner pod runs on the `flox` runtime class with
+the public environment `garbas/gha-runner` (`envs/gha-runner`: `hello`,
+`jq`, `git`). The shim starts the runner inside `flox activate`, so every
+step of a job has those tools on `PATH` without a custom image or an
+install step.
+
+You need:
+
+- A private GitHub repo of your own. Never use a public one: see the
+  security note below.
+- A GitHub login: `gh auth login`.
+- The cluster from `just up`.
+
+Register a runner scale set on your repo:
+
+```bash
+GITHUB_REPO_URL=https://github.com/<owner>/<repo> just runner
+```
+
+This installs the ARC controller (namespace `arc-systems`) and a runner
+scale set named `flox-runners` (namespace `arc-runners`), with no runners
+until a job asks for one and at most two. Then copy
+`examples/flox-runner.yml` into your repo as
+`.github/workflows/flox-runner.yml` and push. The job runs on
+`runs-on: flox-runners` and checks that `hello`, `jq` and `git` come from
+the Flox environment, that `actions/checkout` works, and that no FloxHub
+token reaches the job.
+
+Timings on a laptop (Apple silicon, colima):
+
+| Run | Push to green | Shim pull and activate | Job |
+| --- | ------------- | ---------------------- | --- |
+| Cold node | about 1m40s | about 35s | 8s |
+| Warm node | 28s | about 6s | 7s |
+
+Most of the cold time is pulling the stock runner image
+(`ghcr.io/actions/actions-runner`, 380 MB). The tools come from Flox;
+the runner itself still comes from that image.
+
+Remove the runner and ARC:
+
+```bash
+just runner-down
+```
+
+ARC's custom resource definitions stay in the cluster; `just down`
+removes everything.
+
+> **Security note:** `just runner` refuses a repo that is not private. A
+> self-hosted runner on a public repo would run pull requests from forks
+> on your machine. ARC registers runners with your `gh auth token`, which
+> reaches every repo your GitHub login can. `just runner` stores it in
+> the `github-token` secret inside the local Kind cluster; only the ARC
+> controller and listener read it, and runner pods get a one-time
+> registration instead. The runner pod does not mount the FloxHub token,
+> because the shim would hand it to every process, job steps included.
+> `just runner-down` and `just down` delete the secret.
 
 ## Cleanup
 
