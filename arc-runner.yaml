@@ -1,0 +1,29 @@
+# Helm values for the `flox-runners` runner scale set (gha-runner-scale-set
+# chart). `just runner` sets githubConfigUrl from GITHUB_REPO_URL.
+runnerScaleSetName: flox-runners
+githubConfigSecret: github-token
+minRunners: 0
+maxRunners: 2
+
+template:
+  metadata:
+    annotations:
+      # The shim pulls this public environment and runs the runner, and
+      # every process it starts, inside `flox activate`. No FloxHub token
+      # is mounted: the shim would hand it to every process, job steps
+      # included.
+      flox.dev/environment: "garbas/gha-runner"
+      # Run mode keeps dev-mode side effects (LD_AUDIT) away from the
+      # runner's own node and .NET binaries.
+      flox.dev/activate-mode: "run"
+      flox.dev/disable-metrics: "true"
+  spec:
+    runtimeClassName: flox
+    containers:
+      - name: runner
+        image: ghcr.io/actions/actions-runner:latest
+        command: ["/home/runner/run.sh"]
+        env:
+          # Steps run in the runner pod itself, without a job container.
+          - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
+            value: "false"

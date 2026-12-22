@@ -50,8 +50,55 @@ up:
 push-sandbox-env:
     flox push -d envs/claude-sandbox --owner garbas
 
+# Push the environment the GitHub Actions runner pods run (garbas/gha-runner)
+push-runner-env:
+    flox push -d envs/gha-runner --owner garbas
+
 # Shut down and clean up everything
 down:
     -flox services stop
     kind delete cluster --name flox-shim
     colima stop
+
+arc_version := "0.15.1"
+arc_charts := "oci://ghcr.io/actions/actions-runner-controller-charts"
+
+# Install ARC and the `flox-runners` scale set for GITHUB_REPO_URL
+runner:
+    # Stop before touching the cluster when the repo or the GitHub login
+    # is missing.
+    @test -n "${GITHUB_REPO_URL:-}" || (echo "ERROR: Set GITHUB_REPO_URL to your private repo, e.g. https://github.com/<owner>/<repo>." && exit 1)
+    @gh auth token > /dev/null 2>&1 || (echo "ERROR: Not logged in to GitHub. Run 'gh auth login' first." && exit 1)
+    # Act only on the demo's kind cluster: these namespace names are ARC's
+    # defaults, and a real cluster may already use them.
+    @test "$(kubectl config current-context 2>/dev/null)" = kind-flox-shim || { echo "ERROR: kubectl context is not kind-flox-shim. Run 'just up' first, or 'kubectl config use-context kind-flox-shim'."; exit 1; }
+    # A runner on a public repo would run fork pull requests on this
+    # machine, next to the FloxHub token in the cluster.
+    # REST, not GraphQL: gh's GraphQL calls hit a secondary rate limit
+    # more often.
+    @private=$(gh api --method GET "repos/${GITHUB_REPO_URL#https://github.com/}" --jq .private) || { echo "ERROR: Could not look up $GITHUB_REPO_URL with your gh login."; exit 1; }; test "$private" = true || (echo "ERROR: $GITHUB_REPO_URL is not a private repo. Refusing to register a runner on it." && exit 1)
+    kubectl create namespace arc-systems --dry-run=client -o yaml | kubectl apply -f -
+    kubectl create namespace arc-runners --dry-run=client -o yaml | kubectl apply -f -
+    # ARC registers runners with your gh login. Only the controller and
+    # the listener read this secret; runner pods get a one-time
+    # registration instead. tr strips the newline gh prints: it would
+    # end up in the HTTP Authorization header and break it.
+    gh auth token | tr -d "\n" | kubectl -n arc-runners create secret generic github-token --from-file=github_token=/dev/stdin --dry-run=client -o yaml | kubectl apply -f -
+    helm upgrade --install arc {{arc_charts}}/gha-runner-scale-set-controller --version {{arc_version}} --namespace arc-systems --wait
+    helm upgrade --install flox-runners {{arc_charts}}/gha-runner-scale-set --version {{arc_version}} --namespace arc-runners -f arc-runner.yaml --set githubConfigUrl="$GITHUB_REPO_URL" --wait
+    # The controller starts the listener after the scale set registers.
+    @for i in $(seq 60); do kubectl -n arc-systems get pods -l app.kubernetes.io/component=runner-scale-set-listener -o name | grep -q . && break; sleep 3; done
+    kubectl -n arc-systems wait --for=condition=Ready pod -l app.kubernetes.io/component=runner-scale-set-listener --timeout=3m
+    @echo ""
+    @echo "Runner scale set ready. In $GITHUB_REPO_URL use:"
+    @echo "  runs-on: flox-runners"
+    @echo "Example workflow: examples/flox-runner.yml"
+
+# Remove the scale set and ARC
+runner-down:
+    # Act only on the demo's kind cluster: these namespace names are ARC's
+    # defaults, and a real cluster may already use them.
+    @test "$(kubectl config current-context 2>/dev/null)" = kind-flox-shim || { echo "ERROR: kubectl context is not kind-flox-shim. Run 'just up' first, or 'kubectl config use-context kind-flox-shim'."; exit 1; }
+    -helm uninstall flox-runners --namespace arc-runners --wait --ignore-not-found
+    -helm uninstall arc --namespace arc-systems --wait --ignore-not-found
+    kubectl delete namespace arc-runners arc-systems --ignore-not-found
