@@ -1,0 +1,54 @@
+# Copy into your private repo as .github/workflows/flox-runner.yml after
+# `just runner`. The job runs on the `flox-runners` scale set: the runner
+# pod is started by the Flox shim inside the garbas/gha-runner environment,
+# so its tools are on PATH without an image or an install step.
+name: flox-runner
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  flox:
+    runs-on: flox-runners
+    steps:
+      # The runner's own node runs this action inside the activated
+      # environment.
+      - uses: actions/checkout@v4
+
+      - name: Tools come from the Flox environment
+        run: |
+          for tool in hello jq git; do
+            path=$(command -v "$tool")
+            echo "$tool -> $path"
+            case "$(readlink -f "$path")" in
+              /nix/store/*) ;;
+              *) echo "$tool is not from /nix/store"; exit 1 ;;
+            esac
+          done
+
+      - name: Run them
+        run: |
+          hello
+          echo '{"runner":"flox"}' | jq .
+          git -C "$GITHUB_WORKSPACE" log --oneline -1
+
+      - name: Flox activation is visible to the step
+        run: |
+          if [ -z "${FLOX_ENV:-}" ]; then
+            echo "FLOX_ENV is not set: the step is not inside flox activate"
+            exit 1
+          fi
+          env | grep -E '^FLOX_ENV(_PROJECT|_DESCRIPTION)?=' | sort
+
+      - name: No FloxHub token reaches the job
+        run: |
+          # The shim hands the token over as an env var and reads it from
+          # this mount; neither may be present in the runner pod.
+          if [ -n "${FLOX_FLOXHUB_TOKEN:-}" ]; then
+            echo "FLOX_FLOXHUB_TOKEN is set in the job"
+            exit 1
+          fi
+          if [ -e /var/run/secrets/flox.dev ]; then
+            echo "/var/run/secrets/flox.dev is mounted in the job"
+            exit 1
+          fi
