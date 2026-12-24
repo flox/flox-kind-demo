@@ -10,6 +10,7 @@ iptables.pkg-path = "iptables"
 iptables.systems = ["aarch64-linux", "x86_64-linux"]
 iptables.outputs = "all"
 gh.pkg-path = "gh"
+helm.pkg-path = "kubernetes-helm"
 just.pkg-path = "just"
 just.outputs = "all"
 colima.pkg-path = "colima"

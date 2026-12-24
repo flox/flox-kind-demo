@@ -18,6 +18,9 @@
       "gh": {
         "pkg-path": "gh"
       },
+      "helm": {
+        "pkg-path": "kubernetes-helm"
+      },
       "iptables": {
         "pkg-path": "iptables",
         "systems": [
@@ -60,6 +63,186 @@
     }
   },
   "packages": [
+    {
+      "attr_path": "flox-agent",
+      "broken": false,
+      "derivation": "/nix/store/y7b9l1wq25z99kcfr1m36zi2z5zv38hp-flox-agent-0.9.0-332-gb44bbc8.drv",
+      "description": "Flox-native config management for AI coding agents",
+      "install_id": "flox-agent",
+      "license": "MIT",
+      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "name": "flox-agent-0.9.0-332-gb44bbc8",
+      "pname": "flox-agent",
+      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "rev_count": 534,
+      "rev_date": "2026-10-30T21:48:07Z",
+      "scrape_date": "2026-10-31T00:32:43.442625Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.9.0-332-gb44bbc8",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/dzj04rw1cq366bjb7yaigs20hfqp29g8-flox-agent-0.9.0-332-gb44bbc8"
+      },
+      "system": "aarch64-darwin",
+      "group": "flox-agent",
+      "priority": 5
+    },
+    {
+      "attr_path": "flox-agent",
+      "broken": false,
+      "derivation": "/nix/store/w471dvyjyivc0hxaj7ylw930kzk5g6mj-flox-agent-0.9.0-332-gb44bbc8.drv",
+      "description": "Flox-native config management for AI coding agents",
+      "install_id": "flox-agent",
+      "license": "MIT",
+      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "name": "flox-agent-0.9.0-332-gb44bbc8",
+      "pname": "flox-agent",
+      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "rev_count": 534,
+      "rev_date": "2026-10-30T21:48:07Z",
+      "scrape_date": "2026-10-31T00:32:43.442631Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.9.0-332-gb44bbc8",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/fjvd5v4ysq0kfff535qiyqgcnl7wrnr5-flox-agent-0.9.0-332-gb44bbc8"
+      },
+      "system": "aarch64-linux",
+      "group": "flox-agent",
+      "priority": 5
+    },
+    {
+      "attr_path": "flox-agent",
+      "broken": false,
+      "derivation": "/nix/store/igd21665594hmjcd6in5bdjac8yscpgx-flox-agent-0.9.0-332-gb44bbc8.drv",
+      "description": "Flox-native config management for AI coding agents",
+      "install_id": "flox-agent",
+      "license": "MIT",
+      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "name": "flox-agent-0.9.0-332-gb44bbc8",
+      "pname": "flox-agent",
+      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
+      "rev_count": 534,
+      "rev_date": "2026-10-30T21:48:07Z",
+      "scrape_date": "2026-10-31T00:32:43.442632Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.9.0-332-gb44bbc8",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/ykcgcwam398h9jyhkz7b90564hyky5xr-flox-agent-0.9.0-332-gb44bbc8"
+      },
+      "system": "x86_64-linux",
+      "group": "flox-agent",
+      "priority": 5
+    },
+    {
+      "attr_path": "colima",
+      "broken": false,
+      "derivation": "/nix/store/066g7xzlspz6fs7lsqrg18r4hcaahanm-colima-0.8.4.drv",
+      "description": "Container runtimes with minimal setup",
+      "install_id": "colima",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
+      "name": "colima-0.8.4",
+      "pname": "colima",
+      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
+      "rev_count": 873798,
+      "rev_date": "2025-10-07T10:12:45Z",
+      "scrape_date": "2025-10-09T04:32:19.119208Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.8.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/wrk5kl4mr8ag4v0j2i5f1imv7k4xd4sy-colima-0.8.4"
+      },
+      "system": "aarch64-darwin",
+      "group": "vm",
+      "priority": 5
+    },
+    {
+      "attr_path": "colima",
+      "broken": false,
+      "derivation": "/nix/store/0fd82cr051x728y2183jnciy79z5jcfv-colima-0.8.4.drv",
+      "description": "Container runtimes with minimal setup",
+      "install_id": "colima",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
+      "name": "colima-0.8.4",
+      "pname": "colima",
+      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
+      "rev_count": 873798,
+      "rev_date": "2025-10-07T10:12:45Z",
+      "scrape_date": "2025-10-09T04:42:20.859517Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.8.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/bhbbs82dlrp4c32sb52vhqa5160j6b9y-colima-0.8.4"
+      },
+      "system": "aarch64-linux",
+      "group": "vm",
+      "priority": 5
+    },
+    {
+      "attr_path": "colima",
+      "broken": false,
+      "derivation": "/nix/store/abplbm7iddm2s0gjph395h1ckizcwrag-colima-0.8.4.drv",
+      "description": "Container runtimes with minimal setup",
+      "install_id": "colima",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
+      "name": "colima-0.8.4",
+      "pname": "colima",
+      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
+      "rev_count": 873798,
+      "rev_date": "2025-10-07T10:12:45Z",
+      "scrape_date": "2025-10-09T05:01:55.866575Z",
+      "stabilities": [
+        "staging",
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.8.4",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/j5qd07bv1wsyxx11lfzarp90izap8fnj-colima-0.8.4"
+      },
+      "system": "x86_64-linux",
+      "group": "vm",
+      "priority": 5
+    },
     {
       "attr_path": "docker-client",
       "broken": false,
@@ -232,6 +415,93 @@
       ],
       "outputs": {
         "out": "/nix/store/13hixqsd12vpsgjzc89fn1764ypqrqhk-gh-2.100.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "kubernetes-helm",
+      "broken": false,
+      "derivation": "/nix/store/zi3hk5blfa98z590sv1iv0ag6a2br4b8-kubernetes-helm-4.3.0.drv",
+      "description": "Package manager for kubernetes",
+      "install_id": "helm",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "name": "kubernetes-helm-4.3.0",
+      "pname": "kubernetes-helm",
+      "rev": "20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "rev_count": 1076192,
+      "rev_date": "2026-09-19T02:38:33Z",
+      "scrape_date": "2026-09-20T04:58:17.045920Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/zhi9ayx37fxix2lj56698cqzn49bizrk-kubernetes-helm-4.3.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "kubernetes-helm",
+      "broken": false,
+      "derivation": "/nix/store/n3wy7737g4saf2l7n01insfs70hbq576-kubernetes-helm-4.3.0.drv",
+      "description": "Package manager for kubernetes",
+      "install_id": "helm",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "name": "kubernetes-helm-4.3.0",
+      "pname": "kubernetes-helm",
+      "rev": "20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "rev_count": 1076192,
+      "rev_date": "2026-09-19T02:38:33Z",
+      "scrape_date": "2026-09-20T05:31:16.501905Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/aywwcg6hbrpmq6c9p0bfmdbyjndjj8y7-kubernetes-helm-4.3.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "kubernetes-helm",
+      "broken": false,
+      "derivation": "/nix/store/0mvyhpaadp9ma224zs0mvw2hz14prx3j-kubernetes-helm-4.3.0.drv",
+      "description": "Package manager for kubernetes",
+      "install_id": "helm",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "name": "kubernetes-helm-4.3.0",
+      "pname": "kubernetes-helm",
+      "rev": "20b1ddd1aa5ace70c9468305030aa4f9ef79671b",
+      "rev_count": 1076192,
+      "rev_date": "2026-09-19T02:38:33Z",
+      "scrape_date": "2026-09-20T06:07:36.137985Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.3.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/pvk804xi6vjr19gb6mc4janfamdb2cwc-kubernetes-helm-4.3.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -778,6 +1048,7 @@
       "outputs_to_install": [
         "man",
         "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -810,6 +1081,8 @@
       "version": "5.42.3",
       "outputs_to_install": [
         "man",
+        "man",
+        "out",
         "out",
         "out",
         "out"
@@ -844,6 +1117,15 @@
       "version": "5.42.3",
       "outputs_to_install": [
         "man",
+        "man",
+        "man",
+        "man",
+        "out",
+        "out",
+        "out",
+        "out",
+        "out",
+        "out",
         "out",
         "out",
         "out"
@@ -855,186 +1137,6 @@
       },
       "system": "x86_64-linux",
       "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "colima",
-      "broken": false,
-      "derivation": "/nix/store/066g7xzlspz6fs7lsqrg18r4hcaahanm-colima-0.8.4.drv",
-      "description": "Container runtimes with minimal setup",
-      "install_id": "colima",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
-      "name": "colima-0.8.4",
-      "pname": "colima",
-      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
-      "rev_count": 873798,
-      "rev_date": "2025-10-07T10:12:45Z",
-      "scrape_date": "2025-10-09T04:32:19.119208Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.8.4",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/wrk5kl4mr8ag4v0j2i5f1imv7k4xd4sy-colima-0.8.4"
-      },
-      "system": "aarch64-darwin",
-      "group": "vm",
-      "priority": 5
-    },
-    {
-      "attr_path": "colima",
-      "broken": false,
-      "derivation": "/nix/store/0fd82cr051x728y2183jnciy79z5jcfv-colima-0.8.4.drv",
-      "description": "Container runtimes with minimal setup",
-      "install_id": "colima",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
-      "name": "colima-0.8.4",
-      "pname": "colima",
-      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
-      "rev_count": 873798,
-      "rev_date": "2025-10-07T10:12:45Z",
-      "scrape_date": "2025-10-09T04:42:20.859517Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.8.4",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/bhbbs82dlrp4c32sb52vhqa5160j6b9y-colima-0.8.4"
-      },
-      "system": "aarch64-linux",
-      "group": "vm",
-      "priority": 5
-    },
-    {
-      "attr_path": "colima",
-      "broken": false,
-      "derivation": "/nix/store/abplbm7iddm2s0gjph395h1ckizcwrag-colima-0.8.4.drv",
-      "description": "Container runtimes with minimal setup",
-      "install_id": "colima",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=c9b6fb798541223bbb396d287d16f43520250518",
-      "name": "colima-0.8.4",
-      "pname": "colima",
-      "rev": "c9b6fb798541223bbb396d287d16f43520250518",
-      "rev_count": 873798,
-      "rev_date": "2025-10-07T10:12:45Z",
-      "scrape_date": "2025-10-09T05:01:55.866575Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.8.4",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/j5qd07bv1wsyxx11lfzarp90izap8fnj-colima-0.8.4"
-      },
-      "system": "x86_64-linux",
-      "group": "vm",
-      "priority": 5
-    },
-    {
-      "attr_path": "flox-agent",
-      "broken": false,
-      "derivation": "/nix/store/y7b9l1wq25z99kcfr1m36zi2z5zv38hp-flox-agent-0.9.0-332-gb44bbc8.drv",
-      "description": "Flox-native config management for AI coding agents",
-      "install_id": "flox-agent",
-      "license": "MIT",
-      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "name": "flox-agent-0.9.0-332-gb44bbc8",
-      "pname": "flox-agent",
-      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "rev_count": 534,
-      "rev_date": "2026-10-30T21:48:07Z",
-      "scrape_date": "2026-10-31T00:32:43.442625Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.9.0-332-gb44bbc8",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/dzj04rw1cq366bjb7yaigs20hfqp29g8-flox-agent-0.9.0-332-gb44bbc8"
-      },
-      "system": "aarch64-darwin",
-      "group": "flox-agent",
-      "priority": 5
-    },
-    {
-      "attr_path": "flox-agent",
-      "broken": false,
-      "derivation": "/nix/store/w471dvyjyivc0hxaj7ylw930kzk5g6mj-flox-agent-0.9.0-332-gb44bbc8.drv",
-      "description": "Flox-native config management for AI coding agents",
-      "install_id": "flox-agent",
-      "license": "MIT",
-      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "name": "flox-agent-0.9.0-332-gb44bbc8",
-      "pname": "flox-agent",
-      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "rev_count": 534,
-      "rev_date": "2026-10-30T21:48:07Z",
-      "scrape_date": "2026-10-31T00:32:43.442631Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.9.0-332-gb44bbc8",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/fjvd5v4ysq0kfff535qiyqgcnl7wrnr5-flox-agent-0.9.0-332-gb44bbc8"
-      },
-      "system": "aarch64-linux",
-      "group": "flox-agent",
-      "priority": 5
-    },
-    {
-      "attr_path": "flox-agent",
-      "broken": false,
-      "derivation": "/nix/store/igd21665594hmjcd6in5bdjac8yscpgx-flox-agent-0.9.0-332-gb44bbc8.drv",
-      "description": "Flox-native config management for AI coding agents",
-      "install_id": "flox-agent",
-      "license": "MIT",
-      "locked_url": "https://github.com/agent-stacks/agent-stacks-cli?rev=b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "name": "flox-agent-0.9.0-332-gb44bbc8",
-      "pname": "flox-agent",
-      "rev": "b44bbc82c99a9754655ff9163267ba2294b81f0d",
-      "rev_count": 534,
-      "rev_date": "2026-10-30T21:48:07Z",
-      "scrape_date": "2026-10-31T00:32:43.442632Z",
-      "stabilities": [
-        "staging",
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.9.0-332-gb44bbc8",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/ykcgcwam398h9jyhkz7b90564hyky5xr-flox-agent-0.9.0-332-gb44bbc8"
-      },
-      "system": "x86_64-linux",
-      "group": "flox-agent",
       "priority": 5
     }
   ]
